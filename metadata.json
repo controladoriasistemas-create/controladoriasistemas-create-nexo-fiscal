@@ -1,0 +1,6 @@
+{
+  "name": "Nexo Fiscal",
+  "description": "Protótipo de controle interno de faturamento e notas fiscais de serviços (NFSe) para Vitória e Vila Velha",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
