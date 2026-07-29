@@ -32,6 +32,8 @@ import { Sidebar } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
 import { EmissoesView } from './components/EmissoesView';
 import { ClientesContratosView } from './components/ClientesContratosView';
+import { ServicosExtrasView } from './components/ServicosExtrasView';
+import { MapaFaturamentoView } from './components/MapaFaturamentoView';
 import { ConciliacaoView } from './components/ConciliacaoView';
 import { AnalisesView } from './components/AnalisesView';
 import { PendenciasView } from './components/PendenciasView';
@@ -55,6 +57,13 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [competenciaSelecionada, setCompetenciaSelecionada] = useState<string>('07/2026');
   const [searchTermGlobal, setSearchTermGlobal] = useState<string>('');
+
+  const handleProfileChange = (profile: PerfilUsuario) => {
+    setCurrentProfile(profile);
+    if (profile !== 'faturamento' && activeTab === 'mapa-faturamento') {
+      setActiveTab('dashboard');
+    }
+  };
 
   // Filter State for Emissões view
   const [filtrosNF, setFiltrosNF] = useState<FiltrosNF>({
@@ -448,7 +457,7 @@ export default function App() {
       {/* Top Header */}
       <Header
         currentProfile={currentProfile}
-        onProfileChange={setCurrentProfile}
+        onProfileChange={handleProfileChange}
         competenciaSelecionada={competenciaSelecionada}
         onCompetenciaChange={setCompetenciaSelecionada}
         todasCompetencias={todasCompetencias}
@@ -472,6 +481,7 @@ export default function App() {
           divergenteCount={divergenteCount}
           metaOperacional={metaOperacional}
           metaAtualAtingida={metaAtualAtingida}
+          currentProfile={currentProfile}
         />
 
         {/* Content View Area */}
@@ -486,6 +496,12 @@ export default function App() {
               onNavigateEmissoes={() => setActiveTab('emissoes')}
               onNavigatePendencias={() => setActiveTab('pendencias')}
               onSelectNF={handleSelectNF}
+            />
+          )}
+
+          {activeTab === 'mapa-faturamento' && (
+            <MapaFaturamentoView
+              competencia={competenciaSelecionada}
             />
           )}
 
@@ -521,6 +537,10 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'servicos-extras' && (
+            <ServicosExtrasView />
+          )}
+
           {activeTab === 'conciliacao' && (
             <ConciliacaoView
               items={itemsConciliacao}
@@ -533,7 +553,7 @@ export default function App() {
               todasCompetencias={todasCompetencias}
               currentProfile={currentProfile}
               metaOperacional={metaOperacional}
-              onProfileChange={setCurrentProfile}
+              onProfileChange={handleProfileChange}
               onUpdateItem={handleUpdateConciliacaoItem}
               onTreatDivergence={handleTreatDivergence}
               onLinkNFSE={handleLinkNFSE}

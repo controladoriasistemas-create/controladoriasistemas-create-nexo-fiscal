@@ -11,8 +11,11 @@ import {
   ChevronLeft,
   ChevronRight,
   PanelLeftClose,
-  PanelLeft
+  PanelLeft,
+  Briefcase,
+  Map
 } from 'lucide-react';
+import { PerfilUsuario } from '../types';
 
 interface SidebarProps {
   activeTab: string;
@@ -21,6 +24,7 @@ interface SidebarProps {
   divergenteCount: number;
   metaOperacional: number;
   metaAtualAtingida: number;
+  currentProfile?: PerfilUsuario;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -30,13 +34,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
   divergenteCount,
   metaOperacional,
   metaAtualAtingida,
+  currentProfile,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    ...(!currentProfile || currentProfile === 'faturamento'
+      ? [{ id: 'mapa-faturamento', label: 'Mapa de Faturamento', icon: Map }]
+      : []),
     { id: 'emissoes', label: 'Emissões de NFS-e', icon: FileText },
     { id: 'clientes', label: 'Clientes e Contratos', icon: Users },
+    { id: 'servicos-extras', label: 'Serviços Extras', icon: Briefcase },
     { id: 'conciliacao', label: 'Conciliação', icon: Scale },
     { id: 'analises', label: 'Análises', icon: BarChart3 },
     { 

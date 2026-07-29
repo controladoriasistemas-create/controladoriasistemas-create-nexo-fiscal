@@ -298,3 +298,64 @@ export interface ProfileInfo {
   corBadge: string;
 }
 
+export type SituacaoServicoExtra = 
+  | 'Aguardando validação' 
+  | 'Aguardando emissão' 
+  | 'Conciliado' 
+  | 'Divergente' 
+  | 'Tratado' 
+  | 'Descartado';
+
+export type OrigemServicoExtra = 
+  | 'GCin' 
+  | 'E-mail' 
+  | 'XML da NFS-e' 
+  | 'Portal fiscal' 
+  | 'Cadastro manual';
+
+export type TipoServicoExtra = 
+  | 'Posto adicional' 
+  | 'Cobertura de férias' 
+  | 'Evento' 
+  | 'Instalação' 
+  | 'Manutenção extraordinária' 
+  | 'Equipamento adicional' 
+  | 'Hora extra' 
+  | 'Material' 
+  | 'Outro';
+
+export type ConfiancaIdentificacao = 'Alta' | 'Média' | 'Baixa';
+
+export interface ItemServicoExtra {
+  id: string;
+  competencia: string;
+  clienteNome: string;
+  cnpjTomador: string;
+  empresaEmissoraNome: string;
+  tipoServicoExtra: TipoServicoExtra;
+  descricao: string;
+  periodoExecucao: string;
+  valorEsperado: number;
+  origem: OrigemServicoExtra;
+  nfseNumero?: string;
+  statusNfse?: 'Emitida' | 'Cancelada' | 'Pendente';
+  valorBrutoEmitido: number;
+  diferenca: number;
+  confianca: ConfiancaIdentificacao;
+  situacao: SituacaoServicoExtra;
+  semVinculo?: boolean;
+  identificacaoSugerida?: string;
+}
+
+export interface FiltrosServicoExtra {
+  competencia: string;
+  empresaEmissora: string;
+  cliente: string;
+  tipoServicoExtra: string;
+  origem: string;
+  situacao: string;
+  confianca: string;
+  somenteDivergente: boolean;
+  busca: string;
+}
+
