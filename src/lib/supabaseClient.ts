@@ -33,6 +33,8 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
+export const supabaseConfigurado = isSupabaseConfigured();
+
 /**
  * Retorna o cliente Supabase configurado, ou null caso não esteja configurado.
  */

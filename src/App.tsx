@@ -27,6 +27,7 @@ import { INITIAL_CONCILIACAO_ITEMS } from './data/mockConciliacao';
 import { ItemConciliacao, TipoTratamento } from './types';
 import { calcularPercentualOperacional } from './utils/formatters';
 import { buscarDadosApp } from './data/supabaseRepository';
+import { getSupabase } from './lib/supabaseClient';
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -91,7 +92,24 @@ export default function App() {
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [editingNF, setEditingNF] = useState<NotaFiscal | null>(null);
-  const [isLoginPreviewOpen, setIsLoginPreviewOpen] = useState<boolean>(false);
+  const [isLoginPreviewOpen, setIsLoginPreviewOpen] = useState<boolean>(true);
+
+  useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) return; // não configurado, mantém o fluxo antigo
+    supabase.auth.getSession().then(async ({ data }: any) => {
+      if (!data.session) return;
+      const { data: perfilRow } = await supabase
+        .from('perfis_acesso')
+        .select('perfil, nome, ativo')
+        .eq('user_id', data.session.user.id)
+        .maybeSingle();
+      if (perfilRow && perfilRow.ativo) {
+        setCurrentProfile(perfilRow.perfil);
+        setIsLoginPreviewOpen(false);
+      }
+    });
+  }, []);
 
   // Competencias list derived dynamically
   const todasCompetencias = useMemo(() => {
@@ -635,9 +653,10 @@ export default function App() {
       <LoginPreviewModal
         isOpen={isLoginPreviewOpen}
         onClose={() => setIsLoginPreviewOpen(false)}
-        currentProfile={currentProfile}
-        onSelectProfileAndEnter={(p) => {
-          setCurrentProfile(p);
+        podeFechar={false}
+        onLoginSucesso={(perfil, nome) => {
+          setCurrentProfile(perfil);
+          setIsLoginPreviewOpen(false);
         }}
       />
 
