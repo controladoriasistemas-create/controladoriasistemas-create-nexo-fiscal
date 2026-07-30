@@ -1,3 +1,7 @@
+-- Migration: 0004_perfil_admin.sql
+-- Perfil admin: acesso total, incluindo gerenciar perfis_acesso.
+-- Nomes de tabela conferem com o schema real (ver nota em 0003).
+
 ALTER TYPE perfil_usuario ADD VALUE IF NOT EXISTS 'admin';
 
 CREATE POLICY "Admin le todos os perfis" ON public.perfis_acesso

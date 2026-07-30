@@ -1,3 +1,9 @@
+-- Migration: 0003_regras_acesso_perfil.sql
+-- Regras de acesso por perfil (Faturamento / Controladoria / Liderança).
+-- Nomes de tabela conferem com o schema real: clientes, movimentacoes,
+-- historico_eventos (não clientes_tomadores/movimentacoes_mensais/
+-- historico_logs, que só existiam no arquivo local desatualizado).
+
 CREATE OR REPLACE FUNCTION public.meu_perfil()
 RETURNS TEXT
 LANGUAGE sql
@@ -50,7 +56,7 @@ CREATE POLICY "Atualizacao movimentacoes - so controladoria" ON public.movimenta
 CREATE POLICY "Insercao historico - fat/controladoria" ON public.historico_eventos
   FOR INSERT TO authenticated WITH CHECK (public.meu_perfil() IN ('faturamento', 'controladoria'));
 
--- Staging: leitura restrita à Controladoria (substitui a leitura aberta a todos)
+-- Staging: leitura restrita à Controladoria
 DROP POLICY IF EXISTS "Leitura staging gcin - so controladoria" ON public.staging_gcin_eventos;
 DROP POLICY IF EXISTS "Leitura staging nfse - so controladoria" ON public.staging_nfse_portal;
 DROP POLICY IF EXISTS "Leitura staging email - so controladoria" ON public.staging_email_avisos;
