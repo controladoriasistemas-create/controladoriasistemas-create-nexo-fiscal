@@ -27,6 +27,12 @@ import { INITIAL_CONCILIACAO_ITEMS } from './data/mockConciliacao';
 import { ItemConciliacao, TipoTratamento } from './types';
 import { calcularPercentualOperacional } from './utils/formatters';
 import { buscarDadosApp } from './data/supabaseRepository';
+import {
+  salvarClienteSupabase,
+  salvarContratoSupabase,
+  salvarMovimentacaoSupabase,
+  salvarNotaFiscalSupabase,
+} from './data/supabaseWriteRepository';
 import { getSupabase } from './lib/supabaseClient';
 
 import { Header } from './components/Header';
@@ -194,15 +200,17 @@ export default function App() {
     setIsModalOpen(true);
   };
 
-  const handleSaveNF = (savedNF: NotaFiscal) => {
+  const handleSaveNF = async (savedNF: NotaFiscal) => {
+    const salva = (await salvarNotaFiscalSupabase(savedNF)) || savedNF;
+
     setNotasFiscais((prev) => {
       const idx = prev.findIndex((n) => n.id === savedNF.id);
       if (idx >= 0) {
         const copy = [...prev];
-        copy[idx] = savedNF;
+        copy[idx] = salva;
         return copy;
       }
-      return [savedNF, ...prev];
+      return [salva, ...prev];
     });
   };
 
@@ -265,50 +273,57 @@ export default function App() {
   };
 
   // Handlers for Clientes, Contratos and Movimentações
-  const handleSaveCliente = (cliData: Omit<ClienteTomador, 'id'> | ClienteTomador) => {
+  const handleSaveCliente = async (cliData: Omit<ClienteTomador, 'id'> | ClienteTomador) => {
+    const salvo = await salvarClienteSupabase(cliData);
+    const isUpdate = 'id' in cliData && !!cliData.id;
+
     setClientes((prev) => {
-      if ('id' in cliData && cliData.id) {
-        return prev.map((c) => (c.id === cliData.id ? (cliData as ClienteTomador) : c));
+      if (isUpdate) {
+        const idOriginal = (cliData as ClienteTomador).id;
+        return prev.map((c) => (c.id === idOriginal ? (salvo || (cliData as ClienteTomador)) : c));
       }
-      const newCli: ClienteTomador = {
-        ...(cliData as any),
-        id: `cli-${Date.now()}`,
-      };
-      return [newCli, ...prev];
+      const novoCliente: ClienteTomador = salvo || { ...(cliData as any), id: `cli-${Date.now()}` };
+      return [novoCliente, ...prev];
     });
   };
 
-  const handleSaveContrato = (savedContrato: Contrato, newLinhas: LinhaServicoContrato[]) => {
+  const handleSaveContrato = async (savedContrato: Contrato, newLinhas: LinhaServicoContrato[]) => {
+    const resultado = await salvarContratoSupabase(savedContrato, newLinhas);
+    const contratoFinal = resultado?.contrato || savedContrato;
+    const linhasFinal = resultado?.linhas.length ? resultado.linhas : newLinhas;
+
     setContratos((prev) => {
       const idx = prev.findIndex((c) => c.id === savedContrato.id);
       if (idx >= 0) {
         const copy = [...prev];
-        copy[idx] = savedContrato;
+        copy[idx] = contratoFinal;
         return copy;
       }
-      return [savedContrato, ...prev];
+      return [contratoFinal, ...prev];
     });
 
     setLinhasServico((prev) => {
-      const filtered = prev.filter((ls) => ls.contratoId !== savedContrato.id);
-      return [...filtered, ...newLinhas];
+      const filtered = prev.filter((ls) => ls.contratoId !== savedContrato.id && ls.contratoId !== contratoFinal.id);
+      return [...filtered, ...linhasFinal];
     });
   };
 
-  const handleSaveMovimentacao = (mov: MovimentacaoMensal) => {
+  const handleSaveMovimentacao = async (mov: MovimentacaoMensal) => {
+    const salva = (await salvarMovimentacaoSupabase(mov)) || mov;
+
     setMovimentacoes((prev) => {
       const idx = prev.findIndex((m) => m.id === mov.id);
       if (idx >= 0) {
         const copy = [...prev];
-        copy[idx] = mov;
+        copy[idx] = salva;
         return copy;
       }
-      return [mov, ...prev];
+      return [salva, ...prev];
     });
 
-    if (mov.status === 'aprovado' || mov.status === 'aplicado') {
+    if (salva.status === 'aprovado' || salva.status === 'aplicado') {
       setContratos((prev) =>
-        prev.map((c) => (c.id === mov.contratoId ? { ...c, valorMensalPrevisto: mov.novoValor } : c))
+        prev.map((c) => (c.id === salva.contratoId ? { ...c, valorMensalPrevisto: salva.novoValor } : c))
       );
     }
   };
