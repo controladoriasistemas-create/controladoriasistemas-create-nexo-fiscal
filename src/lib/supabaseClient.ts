@@ -34,6 +34,14 @@ export function isSupabaseConfigured(): boolean {
 }
 
 /**
+ * Retorna o cliente Supabase configurado, ou null caso não esteja configurado.
+ */
+export function getSupabase(): SupabaseClient | null {
+  if (!isSupabaseConfigured()) return null;
+  return supabase;
+}
+
+/**
  * Helper para obter a sessão do usuário de forma segura.
  */
 export async function getSessionSafely() {

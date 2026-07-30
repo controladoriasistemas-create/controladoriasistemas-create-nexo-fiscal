@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   NotaFiscal, 
   EmpresaEmissora, 
@@ -26,6 +26,7 @@ import {
 import { INITIAL_CONCILIACAO_ITEMS } from './data/mockConciliacao';
 import { ItemConciliacao, TipoTratamento } from './types';
 import { calcularPercentualOperacional } from './utils/formatters';
+import { buscarDadosApp } from './data/supabaseRepository';
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -50,6 +51,17 @@ export default function App() {
   const [linhasServico, setLinhasServico] = useState<LinhaServicoContrato[]>(MOCK_LINHAS_SERVICO);
   const [movimentacoes, setMovimentacoes] = useState<MovimentacaoMensal[]>(MOCK_MOVIMENTACOES);
   const [itemsConciliacao, setItemsConciliacao] = useState<ItemConciliacao[]>(INITIAL_CONCILIACAO_ITEMS);
+
+  useEffect(() => {
+    buscarDadosApp().then((dados) => {
+      if (!dados) return; // Supabase não configurado ou erro — mantém o mock
+      setEmpresas(dados.empresas.length > 0 ? dados.empresas : MOCK_EMPRESAS);
+      setClientes(dados.clientes.length > 0 ? dados.clientes : MOCK_CLIENTES);
+      setContratos(dados.contratos.length > 0 ? dados.contratos : MOCK_CONTRATOS);
+      setLinhasServico(dados.linhasServico.length > 0 ? dados.linhasServico : MOCK_LINHAS_SERVICO);
+      setMovimentacoes(dados.movimentacoes.length > 0 ? dados.movimentacoes : MOCK_MOVIMENTACOES);
+    });
+  }, []);
 
   // Settings & User State
   const [currentProfile, setCurrentProfile] = useState<PerfilUsuario>('faturamento');
