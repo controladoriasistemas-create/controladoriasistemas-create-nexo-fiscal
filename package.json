@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test:nfse": "tsx scripts/test-nfse-parser.ts",
     "test:nfse:nacional": "tsx scripts/test-nfse-nacional.ts",
+    "test:nfse:import": "tsx scripts/test-nfse-importador.ts",
+    "importar:nfse": "tsx scripts/importar-nfse.ts",
     "capturar:nfse:vitoria": "tsx scripts/capturar-nfse-vitoria.ts",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
@@ -21,6 +23,7 @@
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "fast-xml-parser": "5.3.5",
+    "fflate": "^0.8.3",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",

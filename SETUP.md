@@ -39,7 +39,9 @@ pnpm run dev          # http://localhost:3000
 pnpm run lint         # tsc --noEmit
 pnpm run test:nfse        # parser ABRASF 2.04
 pnpm run test:nfse:nacional  # parser NFS-e Nacional/ADN
+pnpm run test:nfse:import    # motor de importação XML/ZIP (dedup/detecção)
 pnpm run build
+pnpm run importar:nfse -- caminho\para\notas.zip   # importação manual XML/ZIP
 pnpm run capturar:nfse:vitoria  # requer certificado A1 + service role
 ```
 
@@ -125,8 +127,9 @@ locais (não confirmadas). Antes de aplicar, comparar `information_schema`,
   advisors de segurança/performance do Supabase; [x] corrigir este documento.
 - **Fase 1 — fechar base cadastral:** validar duplicidades; remover linguagem
   GCIn da UI; sincronização idempotente via planilha/SharePoint.
-- **Fase 2 — entrada real de NFS-e sem certificado:** importação segura e
-  idempotente de XML/ZIP (Nacional + ABRASF) e alternativa CSV/XLSX.
+- **Fase 2 — entrada real de NFS-e sem certificado:** [x] motor de importação
+  seguro e idempotente de XML/ZIP (Nacional + ABRASF) em `src/backend/nfse/importador.ts`
+  + CLI `pnpm run importar:nfse`; [ ] alternativa CSV/XLSX; [ ] tela no front-end.
 - **Fase 3 — movimentações contratuais:** revisar/aplicar 0011; versões
   imutáveis e valor esperado por competência.
 - **Fase 4 — conciliação:** valor esperado × valor emitido por
