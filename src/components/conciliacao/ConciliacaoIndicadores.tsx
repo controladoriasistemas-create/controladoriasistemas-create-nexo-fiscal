@@ -190,7 +190,7 @@ export const ConciliacaoIndicadores: React.FC<ConciliacaoIndicadoresProps> = ({
         {/* 4. Valor Pendente sem Emissão */}
         <div className="bg-white dark:bg-[#0c1322] border border-[#DDE3EA] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-[#526175] dark:text-slate-400 mb-1">
-            <span className="text-[11px] font-bold">Pendente sem Emissão</span>
+            <span className="text-[11px] font-bold">Aguardando NF da fonte</span>
             <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           </div>
           <strong className="text-base font-bold text-amber-600 dark:text-amber-400 tabular-nums">

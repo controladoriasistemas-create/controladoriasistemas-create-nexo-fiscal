@@ -48,7 +48,7 @@ export const PendenciasView: React.FC<PendenciasViewProps> = ({
         <div>
           <h1 className="text-xl font-bold text-[#101828] dark:text-slate-100 flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-500" />
-            Central de Pendências, Divergências & Fila de Emissão
+            Central de Pendências, Divergências & Captura de NFs
           </h1>
           <p className="text-xs text-[#526175] dark:text-slate-400 mt-1">
             Caixa de entrada operacional para a Controladoria e Faturamento resolverem travas fiscais.
@@ -98,7 +98,7 @@ export const PendenciasView: React.FC<PendenciasViewProps> = ({
                 : 'text-[#526175] dark:text-slate-400 hover:text-emerald-600'
             }`}
           >
-            Prontas p/ Emissão ({countLiberados})
+            Aguardando captura ({countLiberados})
           </button>
         </div>
       </div>
@@ -186,15 +186,6 @@ export const PendenciasView: React.FC<PendenciasViewProps> = ({
                       </button>
                     )}
 
-                    {nf.status === 'liberado para emissão' && (
-                      <button
-                        onClick={() => onUpdateStatus(nf.id, 'emitido', 'Emitido via Central de Pendências')}
-                        className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Emitir</span>
-                      </button>
-                    )}
                   </div>
                 </div>
               </div>

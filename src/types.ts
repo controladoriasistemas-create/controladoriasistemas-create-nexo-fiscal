@@ -20,7 +20,7 @@ export type StatusNF =
   | 'cancelado' 
   | 'tratado';
 
-export type PerfilUsuario = 'faturamento' | 'controladoria' | 'lideranca';
+export type PerfilUsuario = 'faturamento' | 'controladoria' | 'lideranca' | 'admin';
 
 export type SituacaoConciliacao = 
   | 'Pendente de emissão' 
@@ -139,7 +139,14 @@ export interface NotaFiscal {
   clienteNome: string;
   cnpjTomador: string;
   competencia: string; // MM/YYYY e.g. "07/2026"
+  competenciaFiscal?: string;
+  competenciaServico?: string;
+  competenciaControle?: string;
+  competenciaRevisaoPendente?: boolean;
   dataEmissao: string; // YYYY-MM-DD or ""
+  fonteDados?: 'prefeitura_vitoria' | 'prefeitura_vila_velha' | 'manual' | 'legado' | 'outro';
+  identificadorFonte?: string;
+  capturadoEm?: string;
   municipioEmissor: Municipio;
   tipoServico: TipoServico;
   valorPrevisto: number;
@@ -154,10 +161,22 @@ export interface NotaFiscal {
   historico: HistoricoItem[];
 }
 
+export interface ApropriacaoNotaFiscal {
+  id: string;
+  notaFiscalId: string;
+  competenciaServico: string;
+  valorApropriado: number;
+  percentual?: number;
+  origemIdentificacao: 'automatica' | 'manual';
+  confirmado: boolean;
+  observacao?: string;
+}
+
 export interface EmpresaEmissora {
   id: string;
   nome: string;
   sigla: string;
+  cnpj?: string;
   municipioSede: Municipio;
   codigoInscricaoMunicipal: string;
   corTag: string;
@@ -194,7 +213,10 @@ export interface ClienteTomador {
   id: string;
   nome: string; // Razão Social
   nomeFantasia: string;
-  cnpj: string; // 14 dígitos sem formatação ou formatado
+  cnpj: string; // Obrigatório para NFS-e; vazio para recibo
+  documentoFiscal?: string;
+  tipoDocumento?: 'cpf' | 'cnpj';
+  modalidadeFaturamento: 'nfse' | 'recibo' | 'cortesia' | 'extra' | 'pendente';
   codigoGCin: string; // Código externo do GCin
   endereco: string;
   municipio: string;
@@ -237,6 +259,25 @@ export interface Contrato {
   origem: OrigemDado;
   observacoes: string;
   ativo: boolean;
+  modalidadeFaturamento?: 'nfse' | 'recibo' | 'cortesia' | 'extra' | 'pendente';
+  cidadeAtuacao?: string;
+  ufAtuacao?: string;
+  regimeTributacao?: string;
+  tipoContrato?: string;
+  sindicato?: string;
+  reajusteReferencia?: string;
+  anoVigenciaValor?: number;
+  condicaoVencimento?: string;
+  totalColaboradores?: number;
+  margemAdmPercentual?: number;
+  margemAdmLucroPercentual?: number;
+  margemAdmValor?: number;
+  margemAdmLucroValor?: number;
+  impostoPercentual?: number;
+  impostoValor?: number;
+  grupo?: string;
+  grupoEmpresa?: string;
+  linhaOrigem?: number;
   historico?: HistoricoItem[];
 }
 
@@ -251,8 +292,9 @@ export type TipoMovimentacao =
   | 'Correção cadastral';
 
 export type CaraterMovimentacao = 'Fixo' | 'Eventual';
-export type OrigemMovimentacao = 'GCin' | 'Comunicado' | 'Comercial' | 'CSC Fortaleza';
-export type StatusMovimentacao = 'pendente' | 'aprovado' | 'aplicado' | 'rejeitado';
+export type OrigemMovimentacao = 'SharePoint' | 'Planilha local' | 'Comunicado' | 'Comercial' | 'Manual' | 'GCin';
+export type StatusMovimentacao = 'detectado' | 'em análise' | 'pendente' | 'aprovado' | 'aplicado' | 'rejeitado';
+export type CategoriaMovimentacao = 'alta' | 'baixa' | 'aditamento' | 'ajuste';
 export type StatusIntegracaoGCin = 'Sincronizado' | 'Aguardando sincronização' | 'Divergente' | 'Não localizado no GCin';
 
 export interface MovimentacaoMensal {
@@ -263,6 +305,9 @@ export interface MovimentacaoMensal {
   codigoContrato: string;
   competenciaEfeito: string; // MM/YYYY e.g. "08/2026"
   tipoMovimentacao: TipoMovimentacao;
+  categoria?: CategoriaMovimentacao;
+  subtipo?: string;
+  codigoMovimentacao?: string;
   linhaServicoId: string; // 'Geral' ou ID da linha de serviço
   linhaServicoDescricao?: string;
   valorAnterior: number;
@@ -273,11 +318,49 @@ export interface MovimentacaoMensal {
   motivo: string;
   responsavel: string;
   dataRegistro: string; // YYYY-MM-DD ou YYYY-MM-DD HH:mm
+  dataSolicitacao?: string;
+  dataFormalizacao?: string;
+  aplicadoEm?: string;
+  fonteDados?: string;
+  colaboradoresAnteriores?: number;
+  colaboradoresNovos?: number;
   dataRegistradaGCin: string; // e.g. "20/07/2026 14:30"
   dataUltimaSincronizacao: string; // e.g. "23/07/2026 08:30"
   statusIntegracao: StatusIntegracaoGCin;
   documentoReferencia: string; // Texto sem upload
   status: StatusMovimentacao;
+}
+
+export interface ComponenteMovimentacao {
+  id: string;
+  movimentacaoId: string;
+  tipoComponente: string;
+  descricao?: string;
+  valorImpacto: number;
+  quantidadeAnterior?: number;
+  quantidadeNova?: number;
+  unidade?: string;
+}
+
+export interface VersaoContratual {
+  id: string;
+  contratoId: string;
+  movimentacaoId?: string;
+  numeroVersao: number;
+  vigenciaInicio: string;
+  vigenciaFim?: string;
+  valorMensal: number;
+  totalColaboradores: number;
+  dadosSnapshot: Record<string, unknown>;
+}
+
+export interface ValorEsperadoContrato {
+  id: string;
+  contratoId: string;
+  versaoContratualId: string;
+  competencia: string;
+  valorEsperado: number;
+  memoriaCalculo: Record<string, unknown>;
 }
 
 export interface FiltrosNF {

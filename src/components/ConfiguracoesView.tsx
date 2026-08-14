@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { EmpresaEmissora, PerfilUsuario } from '../types';
-import { PROFILES } from '../data/mockData';
+import { PROFILES } from '../data/profiles';
 import { useTheme, ThemePreference } from '../context/ThemeContext';
 import { 
   Settings, 
@@ -215,7 +215,7 @@ export const ConfiguracoesView: React.FC<ConfiguracoesViewProps> = ({
           <div className="flex items-center gap-2 border-b border-[#DDE3EA] dark:border-slate-800/80 pb-3">
             <Target className="w-5 h-5 text-emerald-500" />
             <div>
-              <h2 className="text-sm font-bold text-[#101828] dark:text-slate-100">Meta Operacional de Emissão</h2>
+              <h2 className="text-sm font-bold text-[#101828] dark:text-slate-100">Meta de Cobertura das Fontes</h2>
               <p className="text-xs text-[#526175] dark:text-slate-400">Percentual mínimo de NFS-e emitidas sobre o previsto</p>
             </div>
           </div>
@@ -383,7 +383,7 @@ export const ConfiguracoesView: React.FC<ConfiguracoesViewProps> = ({
             <div className="p-3 bg-slate-50 dark:bg-slate-900/60 border border-[#DDE3EA] dark:border-slate-800 rounded-xl flex items-center justify-between">
               <div>
                 <span className="font-bold text-[#101828] dark:text-slate-200">Prefeituras de Atuação</span>
-                <p className="text-[11px] text-[#526175] dark:text-slate-400">Emissão direta via WebService / NFS-e ABRASF</p>
+                <p className="text-[11px] text-[#526175] dark:text-slate-400">Captura e consulta via WebService / NFS-e ABRASF</p>
               </div>
               <span className="bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
                 Planejado (Futuro)

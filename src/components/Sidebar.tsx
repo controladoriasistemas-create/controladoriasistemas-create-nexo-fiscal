@@ -12,8 +12,7 @@ import {
   ChevronRight,
   PanelLeftClose,
   PanelLeft,
-  Briefcase,
-  Map
+  Briefcase
 } from 'lucide-react';
 import { PerfilUsuario } from '../types';
 
@@ -40,10 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    ...(!currentProfile || currentProfile === 'faturamento'
-      ? [{ id: 'mapa-faturamento', label: 'Mapa de Faturamento', icon: Map }]
-      : []),
-    { id: 'emissoes', label: 'Emissões de NFS-e', icon: FileText },
+    { id: 'emissoes', label: 'Notas Fiscais', icon: FileText },
     { id: 'clientes', label: 'Clientes e Contratos', icon: Users },
     { id: 'servicos-extras', label: 'Serviços Extras', icon: Briefcase },
     { id: 'conciliacao', label: 'Conciliação', icon: Scale },

@@ -99,7 +99,7 @@ export const ConciliacaoPrioridades: React.FC<ConciliacaoPrioridadesProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
               <span className="text-xs font-bold text-[#101828] dark:text-slate-200 flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-[#FB6F08]" />
-                Meta Operacional: Emitir pelo menos {metaOperacional}% das NFS-e previstas ({qtdNecessariaMeta} notas)
+                Meta Operacional: Capturar pelo menos {metaOperacional}% das NFS-e esperadas ({qtdNecessariaMeta} notas)
               </span>
               <span className="text-xs font-bold tabular-nums text-[#101828] dark:text-slate-200">
                 Realizado: <strong className="text-[#FB6F08]">{formatPercent(progressoOperacional)}</strong> &bull; {qtdNfEmitidas} de {qtdNfPrevistas} emitidas
@@ -140,7 +140,7 @@ export const ConciliacaoPrioridades: React.FC<ConciliacaoPrioridadesProps> = ({
 
                 <div className="space-y-2 text-xs">
                   {maioresPendentes.length === 0 ? (
-                    <p className="text-[11px] text-slate-500">Nenhum valor pendente de emissão.</p>
+                    <p className="text-[11px] text-slate-500">Nenhum valor aguardando captura.</p>
                   ) : (
                     maioresPendentes.map((item) => (
                       <div

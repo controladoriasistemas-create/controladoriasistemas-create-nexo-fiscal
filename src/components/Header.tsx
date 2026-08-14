@@ -1,10 +1,9 @@
 import React from 'react';
 import { PerfilUsuario } from '../types';
-import { PROFILES } from '../data/mockData';
+import { PROFILES } from '../data/profiles';
 import { CondonalLogo } from './CondonalLogo';
 import { useTheme } from '../context/ThemeContext';
-import { 
-  PlusCircle, 
+import {
   UserCheck, 
   Calendar,
   Search,
@@ -98,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <option value="todas" className="bg-white dark:bg-slate-900 text-[#101828] dark:text-slate-200">Todas</option>
                 {todasCompetencias.map((comp) => (
                   <option key={comp} value={comp} className="bg-white dark:bg-slate-900 text-[#101828] dark:text-slate-200">
-                    {comp} {comp === '07/2026' ? '(Atual)' : ''}
+                    {comp} {comp === '08/2026' ? '(Atual)' : ''}
                   </option>
                 ))}
               </select>
@@ -164,15 +163,6 @@ export const Header: React.FC<HeaderProps> = ({
                   {divergenteCount > 0 ? divergenteCount : pendingCount}
                 </span>
               )}
-            </button>
-
-            {/* Action Button: Nova NFS-e */}
-            <button
-              onClick={onOpenNovaNF}
-              className="flex items-center gap-1.5 bg-[#FB6F08] hover:bg-[#e05f00] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs hover:shadow-md transition transform active:scale-95 shrink-0"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span className="hidden sm:inline">Nova NFS-e</span>
             </button>
 
           </div>

@@ -101,7 +101,7 @@ export const STATUS_CONFIG: Record<StatusNF, StatusConfig> = {
     description: 'Aguardando validação do boletim de medição do cliente',
   },
   'liberado para emissão': {
-    label: 'Liberado para Emissão',
+    label: 'Aguardando captura',
     badgeBg: 'bg-blue-50 dark:bg-blue-950/40',
     badgeText: 'text-blue-700 dark:text-blue-400',
     dotBg: 'bg-blue-500',

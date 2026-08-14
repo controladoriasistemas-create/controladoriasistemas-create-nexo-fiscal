@@ -15,15 +15,6 @@ import {
   FiltrosNF, 
   StatusNF 
 } from './types';
-import { 
-  INITIAL_NOTAS_FISCAIS, 
-  MOCK_EMPRESAS, 
-  MOCK_CLIENTES, 
-  MOCK_CONTRATOS,
-  MOCK_LINHAS_SERVICO,
-  MOCK_MOVIMENTACOES
-} from './data/mockData';
-import { INITIAL_CONCILIACAO_ITEMS } from './data/mockConciliacao';
 import { ItemConciliacao, TipoTratamento } from './types';
 import { calcularPercentualOperacional } from './utils/formatters';
 import { buscarDadosApp } from './data/supabaseRepository';
@@ -41,7 +32,6 @@ import { DashboardView } from './components/DashboardView';
 import { EmissoesView } from './components/EmissoesView';
 import { ClientesContratosView } from './components/ClientesContratosView';
 import { ServicosExtrasView } from './components/ServicosExtrasView';
-import { MapaFaturamentoView } from './components/MapaFaturamentoView';
 import { ConciliacaoView } from './components/ConciliacaoView';
 import { AnalisesView } from './components/AnalisesView';
 import { PendenciasView } from './components/PendenciasView';
@@ -51,42 +41,44 @@ import { LoginPreviewModal } from './components/LoginPreviewModal';
 
 export default function App() {
   // Main Data States
-  const [notasFiscais, setNotasFiscais] = useState<NotaFiscal[]>(INITIAL_NOTAS_FISCAIS);
-  const [empresas, setEmpresas] = useState<EmpresaEmissora[]>(MOCK_EMPRESAS);
-  const [clientes, setClientes] = useState<ClienteTomador[]>(MOCK_CLIENTES);
-  const [contratos, setContratos] = useState<Contrato[]>(MOCK_CONTRATOS);
-  const [linhasServico, setLinhasServico] = useState<LinhaServicoContrato[]>(MOCK_LINHAS_SERVICO);
-  const [movimentacoes, setMovimentacoes] = useState<MovimentacaoMensal[]>(MOCK_MOVIMENTACOES);
-  const [itemsConciliacao, setItemsConciliacao] = useState<ItemConciliacao[]>(INITIAL_CONCILIACAO_ITEMS);
+  const [notasFiscais, setNotasFiscais] = useState<NotaFiscal[]>([]);
+  const [empresas, setEmpresas] = useState<EmpresaEmissora[]>([]);
+  const [clientes, setClientes] = useState<ClienteTomador[]>([]);
+  const [contratos, setContratos] = useState<Contrato[]>([]);
+  const [linhasServico, setLinhasServico] = useState<LinhaServicoContrato[]>([]);
+  const [movimentacoes, setMovimentacoes] = useState<MovimentacaoMensal[]>([]);
+  const [itemsConciliacao, setItemsConciliacao] = useState<ItemConciliacao[]>([]);
+
+  const carregarDadosReais = async () => {
+    const dados = await buscarDadosApp();
+    if (!dados) return;
+
+    setEmpresas(dados.empresas);
+    setClientes(dados.clientes);
+    setContratos(dados.contratos);
+    setLinhasServico(dados.linhasServico);
+    setMovimentacoes(dados.movimentacoes);
+    setNotasFiscais(dados.notasFiscais);
+  };
 
   useEffect(() => {
-    buscarDadosApp().then((dados) => {
-      if (!dados) return; // Supabase não configurado ou erro — mantém o mock
-      setEmpresas(dados.empresas.length > 0 ? dados.empresas : MOCK_EMPRESAS);
-      setClientes(dados.clientes.length > 0 ? dados.clientes : MOCK_CLIENTES);
-      setContratos(dados.contratos.length > 0 ? dados.contratos : MOCK_CONTRATOS);
-      setLinhasServico(dados.linhasServico.length > 0 ? dados.linhasServico : MOCK_LINHAS_SERVICO);
-      setMovimentacoes(dados.movimentacoes.length > 0 ? dados.movimentacoes : MOCK_MOVIMENTACOES);
-    });
+    void carregarDadosReais();
   }, []);
 
   // Settings & User State
   const [currentProfile, setCurrentProfile] = useState<PerfilUsuario>('faturamento');
   const [metaOperacional, setMetaOperacional] = useState<number>(85);
   const [activeTab, setActiveTab] = useState<string>('dashboard');
-  const [competenciaSelecionada, setCompetenciaSelecionada] = useState<string>('07/2026');
+  const [competenciaSelecionada, setCompetenciaSelecionada] = useState<string>('08/2026');
   const [searchTermGlobal, setSearchTermGlobal] = useState<string>('');
 
   const handleProfileChange = (profile: PerfilUsuario) => {
     setCurrentProfile(profile);
-    if (profile !== 'faturamento' && activeTab === 'mapa-faturamento') {
-      setActiveTab('dashboard');
-    }
   };
 
   // Filter State for Emissões view
   const [filtrosNF, setFiltrosNF] = useState<FiltrosNF>({
-    competencia: 'todas',
+    competencia: '08/2026',
     empresaId: 'todas',
     clienteId: 'todas',
     tipoServico: 'todos',
@@ -113,13 +105,14 @@ export default function App() {
       if (perfilRow && perfilRow.ativo) {
         setCurrentProfile(perfilRow.perfil);
         setIsLoginPreviewOpen(false);
+        await carregarDadosReais();
       }
     });
   }, []);
 
   // Competencias list derived dynamically
   const todasCompetencias = useMemo(() => {
-    const setComp = new Set(notasFiscais.map((n) => n.competencia));
+    const setComp = new Set(['08/2026', ...notasFiscais.map((n) => n.competencia)]);
     return Array.from(setComp).sort().reverse();
   }, [notasFiscais]);
 
@@ -136,7 +129,7 @@ export default function App() {
 
   // Meta Operacional achieved rate calculation for selected competence
   const metaAtualAtingida = useMemo(() => {
-    const compRef = competenciaSelecionada === 'todas' ? '07/2026' : competenciaSelecionada;
+    const compRef = competenciaSelecionada === 'todas' ? '08/2026' : competenciaSelecionada;
     const listComp = notasFiscais.filter((n) => n.competencia === compRef);
     if (listComp.length === 0) return 0;
     const emitidasCount = listComp.filter((n) => n.status === 'emitido').length;
@@ -160,7 +153,7 @@ export default function App() {
       clienteId: ct.clienteId,
       clienteNome: ct.clienteNome,
       cnpjTomador: cli?.cnpj || '12345678000199',
-      competencia: competenciaSelecionada === 'todas' ? '07/2026' : competenciaSelecionada,
+      competencia: competenciaSelecionada === 'todas' ? '08/2026' : competenciaSelecionada,
       dataEmissao: '',
       municipioEmissor: ct.municipioEmissor,
       tipoServico: ct.tipoServico,
@@ -544,12 +537,6 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'mapa-faturamento' && (
-            <MapaFaturamentoView
-              competencia={competenciaSelecionada}
-            />
-          )}
-
           {activeTab === 'emissoes' && (
             <EmissoesView
               notasFiscais={notasFiscais}
@@ -672,6 +659,7 @@ export default function App() {
         onLoginSucesso={(perfil, nome) => {
           setCurrentProfile(perfil);
           setIsLoginPreviewOpen(false);
+          void carregarDadosReais();
         }}
       />
 

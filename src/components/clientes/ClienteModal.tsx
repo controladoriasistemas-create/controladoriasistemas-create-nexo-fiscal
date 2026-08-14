@@ -3,6 +3,14 @@ import { ClienteTomador, TipoServico } from '../../types';
 import { cleanCNPJ, maskCNPJ } from '../../utils/formatters';
 import { X, Building2, AlertCircle, CheckCircle2 } from 'lucide-react';
 
+const maskDocumentoFiscal = (value: string) => {
+  const digits = cleanCNPJ(value).slice(0, 14);
+  if (digits.length <= 11) {
+    return digits.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+  }
+  return maskCNPJ(digits);
+};
+
 interface ClienteModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -21,6 +29,7 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
   const [nome, setNome] = useState('');
   const [nomeFantasia, setNomeFantasia] = useState('');
   const [cnpj, setCnpj] = useState('');
+  const [modalidadeFaturamento, setModalidadeFaturamento] = useState<ClienteTomador['modalidadeFaturamento']>('pendente');
   const [codigoGCin, setCodigoGCin] = useState('');
   const [endereco, setEndereco] = useState('');
   const [municipio, setMunicipio] = useState('Vitória');
@@ -37,7 +46,8 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
     if (clienteEditing) {
       setNome(clienteEditing.nome || '');
       setNomeFantasia(clienteEditing.nomeFantasia || '');
-      setCnpj(maskCNPJ(clienteEditing.cnpj || ''));
+      setCnpj(maskDocumentoFiscal(clienteEditing.documentoFiscal || clienteEditing.cnpj || ''));
+      setModalidadeFaturamento(clienteEditing.modalidadeFaturamento || 'pendente');
       setCodigoGCin(clienteEditing.codigoGCin || '');
       setEndereco(clienteEditing.endereco || '');
       setMunicipio(clienteEditing.municipio || 'Vitória');
@@ -52,7 +62,8 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
       setNome('');
       setNomeFantasia('');
       setCnpj('');
-      setCodigoGCin(`GCIN-${Math.floor(1000 + Math.random() * 9000)}`);
+      setModalidadeFaturamento('pendente');
+      setCodigoGCin('');
       setEndereco('');
       setMunicipio('Vitória');
       setUf('ES');
@@ -70,7 +81,7 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
 
   const handleCnpjChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
-    setCnpj(maskCNPJ(raw));
+    setCnpj(maskDocumentoFiscal(raw));
     setErrorMsg('');
   };
 
@@ -84,15 +95,22 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
     }
 
     const clean = cleanCNPJ(cnpj);
-    if (clean.length !== 14) {
-      setErrorMsg('O CNPJ deve possuir exatamente 14 dígitos válidos.');
+    if (modalidadeFaturamento === 'nfse' && ![11, 14].includes(clean.length)) {
+      setErrorMsg('Informe um CPF (11 dígitos) ou CNPJ (14 dígitos).');
+      return;
+    }
+
+    if (clean && ![11, 14].includes(clean.length)) {
+      setErrorMsg('O documento fiscal deve ser um CPF (11 dígitos) ou CNPJ (14 dígitos).');
       return;
     }
 
     // Check duplicate CNPJ rule
-    const duplicate = existingClientes.find(
-      (c) => cleanCNPJ(c.cnpj) === clean && c.id !== clienteEditing?.id
-    );
+    const duplicate = clean
+      ? existingClientes.find(
+          (c) => cleanCNPJ(c.cnpj) === clean && c.id !== clienteEditing?.id
+        )
+      : undefined;
 
     if (duplicate) {
       setErrorMsg(`Já existe um cliente cadastrado com este CNPJ (${duplicate.nome}). CNPJs duplicados não são permitidos.`);
@@ -104,7 +122,10 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
       nome: nome.trim(),
       nomeFantasia: nomeFantasia.trim() || nome.trim(),
       cnpj: clean,
-      codigoGCin: codigoGCin.trim() || `GCIN-${Math.floor(1000 + Math.random() * 9000)}`,
+      documentoFiscal: clean || undefined,
+      tipoDocumento: clean.length === 11 ? 'cpf' : clean.length === 14 ? 'cnpj' : undefined,
+      modalidadeFaturamento,
+      codigoGCin: codigoGCin.trim(),
       endereco: endereco.trim(),
       municipio,
       uf,
@@ -137,7 +158,7 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
                 {clienteEditing ? 'Editar Cliente Tomador' : 'Novo Cadastro de Cliente'}
               </h3>
               <p className="text-[11px] text-slate-400">
-                Cadastre a razão social, CNPJ e contatos financeiros do tomador de serviço.
+                Cadastre a modalidade de faturamento e os dados financeiros do tomador.
               </p>
             </div>
           </div>
@@ -168,7 +189,7 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
               <input
                 type="text"
                 required
-                placeholder="Ex: Shopping Vitória S/A"
+                placeholder="Razão social do cliente"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -182,26 +203,48 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
               </label>
               <input
                 type="text"
-                placeholder="Ex: Shopping Vitória"
+                placeholder="Nome fantasia do cliente"
                 value={nomeFantasia}
                 onChange={(e) => setNomeFantasia(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
-            {/* CNPJ */}
+            {/* Modalidade de faturamento */}
             <div>
               <label className="block text-slate-300 font-semibold mb-1">
-                CNPJ (14 dígitos) <span className="text-rose-400">*</span>
+                Modalidade de faturamento <span className="text-rose-400">*</span>
+              </label>
+              <select
+                value={modalidadeFaturamento}
+                onChange={(e) => {
+                  const modalidade = e.target.value as ClienteTomador['modalidadeFaturamento'];
+                  setModalidadeFaturamento(modalidade);
+                  setErrorMsg('');
+                }}
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="nfse">NFS-e</option>
+                <option value="recibo">Recibo</option>
+                <option value="cortesia">Cortesia</option>
+                <option value="extra">Extra</option>
+                <option value="pendente">Pendente de classificação</option>
+              </select>
+            </div>
+
+            {/* CPF/CNPJ */}
+            <div>
+              <label className="block text-slate-300 font-semibold mb-1">
+                CPF/CNPJ {modalidadeFaturamento === 'nfse' && <span className="text-rose-400">*</span>}
               </label>
               <input
                 type="text"
-                required
-                placeholder="00.000.000/0000-00"
+                required={modalidadeFaturamento === 'nfse'}
+                placeholder="CPF ou CNPJ"
                 value={cnpj}
                 onChange={handleCnpjChange}
                 maxLength={18}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
 

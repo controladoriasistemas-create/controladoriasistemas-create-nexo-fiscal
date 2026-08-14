@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { NotaFiscal, EmpresaEmissora, ClienteTomador, StatusNF, FiltrosNF, PerfilUsuario } from '../types';
 import { formatCurrency, formatDate, formatCNPJ, calcularPercentualOperacional, STATUS_CONFIG, SERVICO_BADGE } from '../utils/formatters';
-import { 
-  Plus, 
+import {
   Search, 
   Filter, 
   Download, 
@@ -63,9 +62,6 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
 
   // Quick action modals
-  const [quickEmissionNF, setQuickEmissionNF] = useState<NotaFiscal | null>(null);
-  const [quickEmissionNum, setQuickEmissionNum] = useState('');
-  const [quickEmissionDate, setQuickEmissionDate] = useState(new Date().toISOString().split('T')[0]);
 
   const [quickDivergenceNF, setQuickDivergenceNF] = useState<NotaFiscal | null>(null);
   const [quickDivergenceMotivo, setQuickDivergenceMotivo] = useState('');
@@ -228,17 +224,6 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
     );
   };
 
-  const handleConfirmQuickEmission = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!quickEmissionNF || !quickEmissionNum.trim()) return;
-
-    if (onUpdateStatusSingle) {
-      onUpdateStatusSingle(quickEmissionNF.id, 'emitido', `NF nº ${quickEmissionNum} em ${formatDate(quickEmissionDate)}`);
-    }
-    setQuickEmissionNF(null);
-    setQuickEmissionNum('');
-  };
-
   const handleConfirmQuickDivergence = (e: React.FormEvent) => {
     e.preventDefault();
     if (!quickDivergenceNF || !quickDivergenceMotivo.trim()) return;
@@ -325,10 +310,10 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
           </div>
           <h1 className="text-xl md:text-2xl font-bold text-[#101828] dark:text-slate-100 tracking-tight flex items-center gap-2">
             <FileText className="w-5 h-5 text-blue-600 dark:text-blue-500" />
-            Emissões e Lançamentos de Notas Fiscais
+            Consulta e Controle de Notas Fiscais
           </h1>
           <p className="text-xs md:text-sm text-[#526175] dark:text-slate-400 mt-0.5">
-            Acompanhamento e controle centralizado de NFs previstas, em medição, liberadas e emitidas.
+            Notas já emitidas, capturadas das fontes de dados e centralizadas para conferência fiscal.
           </p>
         </div>
 
@@ -351,13 +336,6 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
             <span>Excel</span>
           </button>
 
-          <button
-            onClick={onOpenNovaNF}
-            className="flex items-center gap-1.5 bg-[#FB6F08] hover:bg-[#e05f00] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Nova NF</span>
-          </button>
         </div>
       </div>
 
@@ -396,7 +374,7 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
           </div>
         </div>
 
-        {/* Liberadas para Emissão */}
+        {/* Aguardando captura na fonte */}
         <div
           onClick={() => onFiltrosChange({ ...filtros, status: filtros.status === 'liberado para emissão' ? 'todos' : 'liberado para emissão' })}
           className={`p-3.5 rounded-2xl border cursor-pointer transition shadow-xs ${
@@ -405,7 +383,7 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
               : 'bg-white dark:bg-[#0c1322] border-[#DDE3EA] dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700'
           }`}
         >
-          <span className="text-[10px] text-blue-700 dark:text-blue-400 font-bold uppercase block tracking-wider">Liberadas</span>
+          <span className="text-[10px] text-blue-700 dark:text-blue-400 font-bold uppercase block tracking-wider">Aguard. captura</span>
           <div className="flex items-baseline justify-between mt-1">
             <span className="text-xl font-bold text-blue-700 dark:text-blue-300 tabular-nums">{metrics.liberadas}</span>
             <span className="text-[10px] text-blue-600">NFs</span>
@@ -842,19 +820,6 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
                             <span className="text-[10px] font-bold">Ver</span>
                           </button>
 
-                          {nf.status !== 'emitido' && nf.status !== 'cancelado' && (
-                            <button
-                              onClick={() => {
-                                setQuickEmissionNF(nf);
-                                setQuickEmissionNum(nf.numeroNF || '');
-                              }}
-                              className="p-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-emerald-600 dark:text-emerald-400 transition border border-[#DDE3EA] dark:border-slate-700/80"
-                              title="Registrar Emissão"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-
                           {nf.status !== 'divergente' && (
                             <button
                               onClick={() => {
@@ -956,68 +921,6 @@ export const EmissoesView: React.FC<EmissoesViewProps> = ({
         </div>
 
       </div>
-
-      {/* Quick Emission Modal */}
-      {quickEmissionNF && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800/80 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs text-slate-900 dark:text-slate-100">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-              <span className="font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                Registrar Emissão de Nota Fiscal
-              </span>
-              <button onClick={() => setQuickEmissionNF(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <p className="text-slate-600 dark:text-slate-300">
-              Informe o número oficial e a data de emissão para a NF do cliente <strong>{quickEmissionNF.clienteNome}</strong>.
-            </p>
-
-            <form onSubmit={handleConfirmQuickEmission} className="space-y-3">
-              <div>
-                <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Número da NF *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Ex: 1045"
-                  value={quickEmissionNum}
-                  onChange={(e) => setQuickEmissionNum(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 font-mono focus:outline-none focus:ring-2 focus:ring-[#FB6F08]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Data de Emissão *</label>
-                <input
-                  type="date"
-                  required
-                  value={quickEmissionDate}
-                  onChange={(e) => setQuickEmissionDate(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#FB6F08]"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setQuickEmissionNF(null)}
-                  className="px-4 py-2 text-slate-600 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition"
-                >
-                  Confirmar Emissão
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Quick Divergence Modal */}
       {quickDivergenceNF && (

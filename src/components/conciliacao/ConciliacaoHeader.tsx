@@ -1,7 +1,7 @@
 import React from 'react';
 import { Scale, RefreshCw, Shield, UserCheck, BarChart2 } from 'lucide-react';
 import { PerfilUsuario } from '../../types';
-import { PROFILES } from '../../data/mockData';
+import { PROFILES } from '../../data/profiles';
 
 interface ConciliacaoHeaderProps {
   competencia: string;
@@ -32,7 +32,7 @@ export const ConciliacaoHeader: React.FC<ConciliacaoHeaderProps> = ({
               Competência Ref: {competencia === 'todas' ? 'Todas' : competencia}
             </span>
             <span className="px-3 py-1 text-xs font-semibold rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80">
-              Dados simulados para validação do protótipo
+              Sem itens fiscais processados nesta competência
             </span>
             <span className="px-3 py-1 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
               {totalRegistros} itens auditados
@@ -50,7 +50,7 @@ export const ConciliacaoHeader: React.FC<ConciliacaoHeaderProps> = ({
             Conciliação Fiscal
           </h1>
           <p className="text-xs text-[#526175] dark:text-slate-400 mt-1 max-w-3xl">
-            Cruzamento automatizado entre <strong>Previsto no GCin × Emitido nos portais</strong> para conciliação física e financeira de NFS-e por competência.
+            Conciliação entre os valores contratuais cadastrados e os documentos fiscais emitidos por competência.
           </p>
         </div>
 

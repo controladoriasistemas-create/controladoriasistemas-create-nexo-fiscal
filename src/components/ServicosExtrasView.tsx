@@ -19,13 +19,13 @@ import {
 } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 import { ItemServicoExtra, FiltrosServicoExtra } from '../types';
-import { mockServicosExtrasList, calculateServicosExtrasKPIs } from './servicos-extras/mockServicosExtras';
+import { calculateServicosExtrasKPIs } from './servicos-extras/servicosExtrasKpis';
 import { ServicosExtrasFiltros } from './servicos-extras/ServicosExtrasFiltros';
 import { ServicosExtrasTabela } from './servicos-extras/ServicosExtrasTabela';
 
 export const ServicosExtrasView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('visao-geral');
-  const [items] = useState<ItemServicoExtra[]>(mockServicosExtrasList);
+  const [items] = useState<ItemServicoExtra[]>([]);
   
   const [filtros, setFiltros] = useState<FiltrosServicoExtra>({
     competencia: 'todos',
@@ -115,7 +115,7 @@ export const ServicosExtrasView: React.FC = () => {
   const tabs = [
     { id: 'visao-geral', label: 'Visão geral', count: indicadores.servicosIdentificados },
     { id: 'aguardando-validacao', label: 'Aguardando validação', count: indicadores.aguardandoValidacao },
-    { id: 'aguardando-emissao', label: 'Aguardando emissão', count: indicadores.aguardandoEmissao },
+    { id: 'aguardando-emissao', label: 'Aguardando captura', count: indicadores.aguardandoEmissao },
     { id: 'emitidos', label: 'Emitidos', count: indicadores.nfseEmitidas },
     { id: 'divergencias', label: 'Divergências', count: indicadores.divergencias },
     { id: 'sem-vinculo', label: 'Sem vínculo', count: indicadores.semVinculo },
@@ -136,7 +136,7 @@ export const ServicosExtrasView: React.FC = () => {
             </h1>
             <span className="px-3 py-1 text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded-full flex items-center gap-1.5 shadow-2xs">
               <Info className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-              Dados simulados e calculados dinamicamente
+              Aguardando integração de dados reais
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#526175] dark:text-slate-400">
@@ -207,7 +207,7 @@ export const ServicosExtrasView: React.FC = () => {
           {/* 3. Aguardando emissão */}
           <div className="bg-white dark:bg-[#0c1322] border border-[#DDE3EA] dark:border-slate-800/80 rounded-2xl p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition">
             <div className="flex items-center justify-between text-[#526175] dark:text-slate-400 mb-2">
-              <span className="text-xs font-bold text-[#101828] dark:text-slate-200">Aguardando emissão</span>
+              <span className="text-xs font-bold text-[#101828] dark:text-slate-200">Aguardando captura</span>
               <div className="p-1.5 bg-blue-100 dark:bg-blue-950/80 rounded-lg text-blue-700 dark:text-blue-300">
                 <Clock className="w-4 h-4" />
               </div>
@@ -487,7 +487,7 @@ export const ServicosExtrasView: React.FC = () => {
                   <div>
                     <span className="text-[#526175] dark:text-slate-400">Documento: </span>
                     <strong className="text-[#101828] dark:text-slate-100">
-                      {selectedItemForDetails.nfseNumero || 'Pendente de emissão fiscal'}
+                      {selectedItemForDetails.nfseNumero || 'NF ainda não capturada'}
                     </strong>
                   </div>
                   <div>

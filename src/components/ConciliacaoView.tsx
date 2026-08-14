@@ -246,7 +246,7 @@ export const ConciliacaoView: React.FC<ConciliacaoViewProps> = ({
       case 'Pendente de emissão':
         return (
           <span className="px-2.5 py-1 text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 rounded-full border border-amber-300 dark:border-amber-800 flex items-center gap-1 w-fit">
-            <Clock className="w-3 h-3" /> Pendente de Emissão
+            <Clock className="w-3 h-3" /> Aguardando captura da NF
           </span>
         );
       case 'Divergente':
@@ -281,7 +281,7 @@ export const ConciliacaoView: React.FC<ConciliacaoViewProps> = ({
     },
     { 
       id: 'Pendentes de emissão', 
-      label: 'Pendentes de Emissão', 
+      label: 'Aguardando captura',
       count: countPendentes,
       tooltip: 'Linhas previstas que ainda não possuem NFS-e ativa vinculada.'
     },

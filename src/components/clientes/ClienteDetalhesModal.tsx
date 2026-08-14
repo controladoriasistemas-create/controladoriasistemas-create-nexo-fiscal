@@ -40,8 +40,6 @@ interface ClienteDetalhesModalProps {
   onEditCliente: (c: ClienteTomador) => void;
   onAddContrato: (clienteId: string) => void;
   onEditContrato: (ct: Contrato) => void;
-  onAddMovimentacao: (ct: Contrato) => void;
-  onUpdateMovimentacaoStatus: (movId: string, newStatus: MovimentacaoMensal['status']) => void;
   onOpenNovaNFComContrato: (ct: Contrato) => void;
 }
 
@@ -57,8 +55,6 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
   onEditCliente,
   onAddContrato,
   onEditContrato,
-  onAddMovimentacao,
-  onUpdateMovimentacaoStatus,
   onOpenNovaNFComContrato,
 }) => {
   const [activeTab, setActiveTab] = useState<
@@ -168,7 +164,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
             { id: 'servicos', label: `Serviços (${clientLinhas.length})`, icon: Layers },
             { id: 'movimentacoes', label: `Movimentações (${clientMovimentacoes.length})`, icon: TrendingUp },
             { id: 'historico', label: 'Histórico', icon: Clock },
-            { id: 'emissoes', label: `Emissões (${clientNFs.length})`, icon: Receipt },
+            { id: 'emissoes', label: `Notas fiscais (${clientNFs.length})`, icon: Receipt },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;

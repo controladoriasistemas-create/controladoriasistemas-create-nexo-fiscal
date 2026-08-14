@@ -54,6 +54,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
   empresas,
   linhasServico,
   movimentacoes,
+  notasFiscais,
   onSaveCliente,
   onSaveContrato,
   onOpenNovaNFComContrato,
@@ -713,12 +714,6 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
 
-                          <button
-                            onClick={() => onOpenNovaNFComContrato(ct)}
-                            className="px-2.5 py-1 rounded-xl bg-[#FB6F08] hover:bg-[#e05f00] text-white font-bold text-[11px] transition shadow-sm"
-                          >
-                            Emitir NFS-e
-                          </button>
                         </div>
                       </td>
                     </tr>
@@ -825,8 +820,9 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
       {/* Modals */}
       {isClienteModalOpen && (
         <ClienteModal
-          cliente={clienteEditing}
-          empresas={empresas}
+          isOpen={isClienteModalOpen}
+          clienteEditing={clienteEditing}
+          existingClientes={clientes}
           onClose={() => setIsClienteModalOpen(false)}
           onSave={(c) => {
             onSaveCliente(c);
@@ -837,11 +833,12 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
 
       {isContratoModalOpen && (
         <ContratoModal
-          contrato={contratoEditing}
+          isOpen={isContratoModalOpen}
+          contratoEditing={contratoEditing}
           clientes={clientes}
           empresas={empresas}
-          preselectedClienteId={clientePreselectedForContract}
-          linhasServico={linhasServico}
+          clientePreselectedId={clientePreselectedForContract}
+          existingLinhasServico={linhasServico}
           onClose={() => setIsContratoModalOpen(false)}
           onSave={(ct, linhas) => {
             onSaveContrato(ct, linhas);
@@ -852,11 +849,27 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
 
       {selectedClienteForDetails && (
         <ClienteDetalhesModal
+          isOpen={!!selectedClienteForDetails}
           cliente={selectedClienteForDetails}
           contratos={contratos.filter((c) => c.clienteId === selectedClienteForDetails.id)}
+          linhasServico={linhasServico}
           empresas={empresas}
           movimentacoes={movimentacoes.filter((m) => m.clienteId === selectedClienteForDetails.id)}
+          notasFiscais={notasFiscais.filter((nf) => nf.clienteId === selectedClienteForDetails.id)}
           onClose={() => setSelectedClienteForDetails(null)}
+          onEditCliente={(cliente) => {
+            setSelectedClienteForDetails(null);
+            handleOpenEditCliente(cliente);
+          }}
+          onAddContrato={(clienteId) => {
+            setSelectedClienteForDetails(null);
+            handleOpenNewContrato(clienteId);
+          }}
+          onEditContrato={(contrato) => {
+            setSelectedClienteForDetails(null);
+            handleOpenEditContrato(contrato);
+          }}
+          onOpenNovaNFComContrato={onOpenNovaNFComContrato}
         />
       )}
 

@@ -51,7 +51,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onNavigatePendencias,
   onSelectNF,
 }) => {
-  const targetCompetencia = competenciaAtual === 'todas' ? '07/2026' : competenciaAtual;
+  const targetCompetencia = competenciaAtual === 'todas' ? '08/2026' : competenciaAtual;
 
   const getPrevComp = (comp: string) => {
     const [m, y] = comp.split('/').map(Number);
@@ -97,7 +97,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     n.status === 'divergente' || n.status === 'aguardando medição' || n.status === 'liberado para emissão'
   );
 
-  const mesesOrdenados = ['01/2026', '02/2026', '03/2026', '04/2026', '05/2026', '06/2026', '07/2026'];
+  const mesesOrdenados = ['01/2026', '02/2026', '03/2026', '04/2026', '05/2026', '06/2026', '07/2026', '08/2026'];
   const chartMonthlyData = mesesOrdenados.map((comp) => {
     const list = notasFiscais.filter((n) => n.competencia === comp);
     const emitidas = list.filter((n) => n.status === 'emitido');
@@ -174,7 +174,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="flex items-center gap-2 bg-[#FB6F08] hover:bg-[#e05f00] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition"
           >
             <FileCheck className="w-4 h-4" />
-            <span>Ver emissões</span>
+            <span>Ver notas fiscais</span>
           </button>
         </div>
       </div>
@@ -242,7 +242,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white dark:bg-[#0c1322] border border-[#DDE3EA] dark:border-slate-800/80 rounded-3xl p-5 flex flex-col justify-between shadow-xs relative overflow-hidden group hover:border-[#FB6F08]/50 transition">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-[#526175] dark:text-slate-400 tracking-wider">
-              Meta de emissão
+              Cobertura de captura
             </span>
             <div className={`p-2.5 rounded-2xl border ${
               percentualEmitidas >= metaOperacional
@@ -293,7 +293,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white dark:bg-[#0c1322] border border-[#DDE3EA] dark:border-slate-800/80 rounded-3xl p-5 flex flex-col justify-between shadow-xs relative overflow-hidden group hover:border-[#FB6F08]/50 transition">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-[#526175] dark:text-slate-400 tracking-wider">
-              Valores pendentes de emissão
+              Valores aguardando captura
             </span>
             <div className="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40">
               <Clock className="w-4 h-4" />
@@ -306,7 +306,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             
             <div className="flex items-center justify-between mt-2 text-xs text-[#526175] dark:text-slate-400">
-              <span>{nfsPendentesMes.length} NFS-e em fila:</span>
+              <span>{nfsPendentesMes.length} NFS-e aguardando fonte:</span>
               <button
                 onClick={onNavigatePendencias}
                 className="text-blue-600 dark:text-blue-400 hover:underline text-[11px] font-bold flex items-center gap-0.5"
