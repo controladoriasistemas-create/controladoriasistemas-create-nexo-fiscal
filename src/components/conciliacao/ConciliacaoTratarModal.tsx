@@ -23,8 +23,8 @@ interface ConciliacaoTratarModalProps {
 const TIPOS_TRATAMENTO: { value: TipoTratamento; label: string; desc: string }[] = [
   { value: 'emissão corrigida', label: 'Emissão corrigida', desc: 'Nota refaturada ou cancelada e substituída no portal municipal' },
   { value: 'diferença validada', label: 'Diferença validada', desc: 'Diferença aceita operacionalmente (ex: arredondamento ou retenção negociada)' },
-  { value: 'glosa confirmada', label: 'Glosa confirmada', desc: 'Glosa do cliente aceita e espelhada na medição do GCin' },
-  { value: 'movimentação aguardando GCin', label: 'Movimentação aguardando GCin', desc: 'Aditivo ou alteração em processamento no sistema legado' },
+  { value: 'glosa confirmada', label: 'Glosa confirmada', desc: 'Glosa do cliente aceita e espelhada na medição do contrato' },
+  { value: 'movimentação aguardando GCin', label: 'Movimentação aguardando processamento', desc: 'Aditivo ou alteração em processamento' },
   { value: 'cadastro corrigido', label: 'Cadastro corrigido', desc: 'CNPJ, Razão Social ou Código Municipal de serviço reajustado' },
   { value: 'NFS-e cancelada e substituída', label: 'NFS-e cancelada e substituída', desc: 'Substituição efetuada na prefeitura' },
   { value: 'outro', label: 'Outro motivo', desc: 'Resolução mediante instrução específica da diretoria/controladoria' },
@@ -104,7 +104,7 @@ export const ConciliacaoTratarModal: React.FC<ConciliacaoTratarModalProps> = ({
           <div className="p-3.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-2xl flex items-start gap-2.5">
             <Lock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <div className="text-[11px] text-blue-900 dark:text-blue-200">
-              <strong>Garantia de Integridade Fiscal:</strong> Os valores originais do GCin ({formatCurrency(item.valorPrevistoAjustado)}) e do Portal Municipal ({formatCurrency(item.valorBrutoEmitidoTotal)}) e a diferença de ({formatCurrency(item.diferenca)}) serão preservados intactos no histórico de auditoria.
+              <strong>Garantia de Integridade Fiscal:</strong> Os valores previstos do contrato ({formatCurrency(item.valorPrevistoAjustado)}) e do Portal Municipal ({formatCurrency(item.valorBrutoEmitidoTotal)}) e a diferença de ({formatCurrency(item.diferenca)}) serão preservados intactos no histórico de auditoria.
             </div>
           </div>
 

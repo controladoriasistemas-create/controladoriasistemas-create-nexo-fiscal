@@ -24,7 +24,6 @@ const TIPOS_OPTIONS = [
 ];
 
 const ORIGENS_OPTIONS = [
-  'GCin',
   'E-mail',
   'XML da NFS-e',
   'Portal fiscal',

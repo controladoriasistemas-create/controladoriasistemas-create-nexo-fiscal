@@ -96,18 +96,18 @@ export const ConciliacaoDetalhesModal: React.FC<ConciliacaoDetalhesModalProps> =
         {/* Modal Body (Scrollable Content) */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1 min-h-0 text-xs">
           
-          {/* Side-by-Side Comparison Grid: GCin vs Portal Municipal */}
+          {/* Side-by-Side Comparison Grid: Previsto vs Emitido */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
-            {/* LADO 1: Previsto — GCin */}
+            {/* LADO 1: Previsto */}
             <div className="bg-slate-50 dark:bg-slate-900/60 border border-[#DDE3EA] dark:border-slate-800 rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-[#DDE3EA] dark:border-slate-800">
                 <span className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-sm">
                   <Database className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  Previsto — GCin
+                  Previsto
                 </span>
                 <span className="text-[10px] font-mono bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 px-2 py-0.5 rounded-md">
-                  Simulação Base GCin
+                  Base Contratual
                 </span>
               </div>
 
@@ -153,7 +153,7 @@ export const ConciliacaoDetalhesModal: React.FC<ConciliacaoDetalhesModalProps> =
                   </strong>
                 </div>
 
-                {/* Valorações Financeiras GCin */}
+                {/* Valorações Financeiras Previstas */}
                 <div className="pt-2 border-t border-[#DDE3EA] dark:border-slate-800 space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-[#526175] dark:text-slate-400 font-medium">Valor Original:</span>

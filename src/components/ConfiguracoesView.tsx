@@ -372,7 +372,7 @@ export const ConfiguracoesView: React.FC<ConfiguracoesViewProps> = ({
           <div className="space-y-2.5 text-xs">
             <div className="p-3 bg-slate-50 dark:bg-slate-900/60 border border-[#DDE3EA] dark:border-slate-800 rounded-xl flex items-center justify-between">
               <div>
-                <span className="font-bold text-[#101828] dark:text-slate-200">Sistema GCin</span>
+                <span className="font-bold text-[#101828] dark:text-slate-200">Base Contratual</span>
                 <p className="text-[11px] text-[#526175] dark:text-slate-400">Sincronização de contratos e movimentações mensais</p>
               </div>
               <span className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">

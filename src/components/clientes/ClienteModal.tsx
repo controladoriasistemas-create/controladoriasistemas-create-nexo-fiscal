@@ -248,14 +248,14 @@ export const ClienteModal: React.FC<ClienteModalProps> = ({
               />
             </div>
 
-            {/* Código GCin */}
+            {/* Código Externo */}
             <div>
               <label className="block text-slate-300 font-semibold mb-1">
-                Código Externo GCin
+                Código Externo (legado)
               </label>
               <input
                 type="text"
-                placeholder="Ex: GCIN-1001"
+                placeholder="Ex: cod-1001"
                 value={codigoGCin}
                 onChange={(e) => setCodigoGCin(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"

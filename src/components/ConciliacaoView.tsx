@@ -307,7 +307,7 @@ export const ConciliacaoView: React.FC<ConciliacaoViewProps> = ({
       id: 'Não vinculados', 
       label: 'Não Vinculados', 
       count: countNaoVinculados,
-      tooltip: 'Registros sem vínculo direto entre o portal municipal e a base do GCin.'
+      tooltip: 'Registros sem vínculo direto entre o portal municipal e a base contratual.'
     },
   ];
 
@@ -399,7 +399,7 @@ export const ConciliacaoView: React.FC<ConciliacaoViewProps> = ({
             {activeTab === 'Divergências' ? 'Divergências Abertas na Competência' : 'Tabela de Conciliação Fiscal'} ({filteredItems.length} registros)
           </span>
           <span className="text-[11px] text-[#526175] dark:text-slate-400">
-            * Clique em "Visualizar" para acessar o Painel Comparativo completo (GCin × Portal)
+            * Clique em "Visualizar" para acessar o Painel Comparativo completo (Previsto × Emitido)
           </span>
         </div>
 
@@ -608,7 +608,7 @@ export const ConciliacaoView: React.FC<ConciliacaoViewProps> = ({
                           <div className="flex items-center justify-center gap-1">
                             <button
                               onClick={() => setSelectedItemForDetails(item)}
-                              title="Visualizar Painel Comparativo (GCin vs. Portal)"
+                              title="Visualizar Painel Comparativo (Previsto vs. Emitido)"
                               className="p-1.5 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/80 rounded-lg transition cursor-pointer"
                             >
                               <Eye className="w-4 h-4" />

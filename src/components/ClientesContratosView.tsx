@@ -219,11 +219,11 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
             </h1>
             <span className="bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-1">
               <Database className="w-3 h-3 text-emerald-500" />
-              Origem GCin
+              Base Contratual
             </span>
           </div>
           <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Mapeamento de tomadores de serviço, parâmetros contratuais e movimentações mensais sincronizadas do GCin.
+            Mapeamento de tomadores de serviço, parâmetros contratuais e movimentações mensais a partir da base orçamentária.
           </p>
         </div>
 
@@ -247,10 +247,10 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
           <button
             disabled
             className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900/60 text-slate-400 border border-slate-200 dark:border-slate-800 font-semibold text-xs px-3 py-2 rounded-xl opacity-75 cursor-not-allowed select-none"
-            title="Sincronização com o sistema GCin (Integração Futura)"
+            title="Importação via planilha orçamentária (futuro)"
           >
             <RefreshCw className="w-3 h-3 text-amber-500" />
-            <span>Sincronizar GCin</span>
+            <span>Importar Base</span>
             <span className="bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-800/60">
               Integração futura
             </span>
@@ -278,8 +278,8 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
             <span>Fonte de Dados</span>
             <Database className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 truncate">GCin (Oficial)</div>
-          <p className="text-[10px] text-slate-400 truncate">Dados provenientes do GCin</p>
+          <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 truncate">Base Contratual</div>
+          <p className="text-[10px] text-slate-400 truncate">Clientes e contratos da planilha orçamentária</p>
         </div>
 
         <div className="bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm space-y-1">
@@ -297,12 +297,12 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
             <TrendingUp className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">{movimentacoesImportadasCount}</div>
-          <p className="text-[10px] text-slate-400 truncate">Movimentações do GCin</p>
+          <p className="text-[10px] text-slate-400 truncate">Movimentações registradas</p>
         </div>
 
         <div className="bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm space-y-1">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-wider">
-            <span>Divergências GCin</span>
+            <span>Divergências</span>
             <AlertTriangle className="w-4 h-4 text-rose-500" />
           </div>
           <div className={`text-xl font-black font-mono ${divergenciasIntegracaoCount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-slate-100'}`}>
@@ -444,7 +444,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
           </div>
 
           <div>
-            <label className="block text-[10px] text-slate-500 dark:text-slate-400 font-semibold mb-1">Status Integração GCin</label>
+            <label className="block text-[10px] text-slate-500 dark:text-slate-400 font-semibold mb-1">Status de Origem</label>
             <select
               value={statusIntegracaoFiltro}
               onChange={(e) => setStatusIntegracaoFiltro(e.target.value)}
@@ -506,7 +506,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
           }`}
         >
           <Database className="w-4 h-4" />
-          <span>Movimentações GCin (Somente Consulta)</span>
+          <span>Movimentações (Consulta)</span>
         </button>
       </div>
 
@@ -532,7 +532,9 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                 {filteredClientes.map((cli) => {
                   const cliContratos = contratos.filter((ct) => ct.clienteId === cli.id);
-                  const empresaPrinc = empresas.find((e) => e.id === cli.empresaEmissoraPrincipalId)?.sigla || 'N/D';
+                  const empresaPrinc = (cliContratos[0]
+                    ? empresas.find((e) => e.id === cliContratos[0].empresaEmissoraId)?.sigla
+                    : undefined) || 'N/D';
                   
                   const valorMensalTotal = cliContratos.reduce((a, c) => a + (c.valorMensalPrevisto || 0), 0);
 
@@ -543,19 +545,19 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                   }
                   const servicosArr = Array.from(servicosSet);
 
-                  const minInicio = cliContratos.reduce((acc, c) => (!acc || c.dataInicioVigencia < acc ? c.dataInicioVigencia : acc), '');
-                  const maxFim = cliContratos.reduce((acc, c) => (!acc || c.dataFimVigencia > acc ? c.dataFimVigencia : acc), '');
+                  const minInicio = cliContratos.reduce((acc, c) => (!acc || c.dataInicial < acc ? c.dataInicial : acc), '');
+                  const maxFim = cliContratos.reduce((acc, c) => (!acc || c.dataFinal > acc ? c.dataFinal : acc), '');
 
                   return (
                     <tr key={cli.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                       <td className="p-3.5 max-w-[220px]">
-                        <div className="font-extrabold text-slate-900 dark:text-slate-100 truncate" title={cli.razaoSocial}>
-                          {cli.razaoSocial}
+                        <div className="font-extrabold text-slate-900 dark:text-slate-100 truncate" title={cli.nome}>
+                          {cli.nome}
                         </div>
                         <div className="text-[11px] text-slate-500 truncate">{cli.nomeFantasia}</div>
-                        {cli.codigoExternoGCin && (
+                        {cli.codigoGCin && (
                           <span className="inline-block mt-0.5 text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800/40">
-                            GCin: {cli.codigoExternoGCin}
+                            Cód. externo: {cli.codigoGCin}
                           </span>
                         )}
                       </td>
@@ -685,7 +687,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                       </td>
 
                       <td className="p-3.5 font-mono text-center text-slate-700 dark:text-slate-300">
-                        Dia {ct.diaVencimentoNF || 10}
+                        Dia {ct.diaVencimento || 10}
                       </td>
 
                       <td className="p-3.5">
@@ -725,14 +727,14 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
         </div>
       )}
 
-      {/* Sub-Tab 3: Movimentações GCin (Somente Consulta) */}
+      {/* Sub-Tab 3: Movimentações (Consulta) */}
       {activeTabSub === 'movimentacoes' && (
         <div className="bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800/80 rounded-3xl p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-3.5 rounded-2xl text-xs text-amber-800 dark:text-amber-300">
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-600 shrink-0" />
               <span>
-                <strong>Modo Somente Consulta:</strong> As movimentações contratuais e reajustes são importados diretamente do GCin. Edições e aditivos manuais nesta tela estão bloqueados.
+                <strong>Modo Somente Consulta:</strong> Movimentações contratuais registradas na base. Edições e aditivos manuais nesta tela estão bloqueados.
               </span>
             </div>
           </div>
@@ -750,7 +752,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                   <th className="p-3.5 text-right">Novo Valor</th>
                   <th className="p-3.5">Caráter</th>
                   <th className="p-3.5">Origem</th>
-                  <th className="p-3.5">Data Reg. GCin</th>
+                  <th className="p-3.5">Data Registro</th>
                   <th className="p-3.5">Status Integração</th>
                 </tr>
               </thead>
@@ -766,11 +768,11 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                       </td>
 
                       <td className="p-3.5 font-bold uppercase text-blue-600 dark:text-blue-400">
-                        {mov.tipo}
+                        {mov.tipoMovimentacao}
                       </td>
 
                       <td className="p-3.5 font-medium text-slate-800 dark:text-slate-200">
-                        {mov.contratoCodigo}
+                        {mov.codigoContrato}
                       </td>
 
                       <td className="p-3.5 text-slate-600 dark:text-slate-400 max-w-[150px] truncate">
@@ -786,7 +788,7 @@ export const ClientesContratosView: React.FC<ClientesContratosViewProps> = ({
                       </td>
 
                       <td className="p-3.5 text-right font-mono font-black text-slate-900 dark:text-slate-100 tabular-nums">
-                        {formatCurrency(mov.novoValorAjustado)}
+                        {formatCurrency(mov.novoValor)}
                       </td>
 
                       <td className="p-3.5 uppercase font-semibold text-[10px] text-slate-500 dark:text-slate-400">

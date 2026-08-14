@@ -305,7 +305,7 @@ export const ContratoModal: React.FC<ContratoModalProps> = ({
               </h4>
               {origem === 'GCin' && (
                 <span className="bg-emerald-950 text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-800/60">
-                  Origem GCin (Protegido)
+                  Origem Importada (Protegido)
                 </span>
               )}
             </div>
@@ -314,7 +314,7 @@ export const ContratoModal: React.FC<ContratoModalProps> = ({
               <div className="p-2.5 bg-emerald-950/40 border border-emerald-800/50 rounded-xl text-emerald-200 text-[11px] flex items-center gap-2">
                 <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>
-                  <strong>Valores de Origem GCin:</strong> Os valores contratuais e financeiros são gerenciados pelo GCin e protegidos contra edição manual direta.
+                  <strong>Valores de origem importada:</strong> Os valores contratuais e financeiros vêm da base e são protegidos contra edição manual direta.
                 </span>
               </div>
             )}
@@ -500,7 +500,6 @@ export const ContratoModal: React.FC<ContratoModalProps> = ({
                   onChange={(e) => setOrigem(e.target.value as OrigemDado)}
                   className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="GCin">GCin</option>
                   <option value="Planilha">Planilha</option>
                   <option value="Cadastro manual">Cadastro manual</option>
                   <option value="Outro">Outro</option>

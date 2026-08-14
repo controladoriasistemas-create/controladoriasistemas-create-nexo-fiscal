@@ -79,7 +79,7 @@ export const ServicosExtrasTabela: React.FC<ServicosExtrasTabelaProps> = ({
       case 'GCin':
         return (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 rounded-md border border-blue-200 dark:border-blue-900 whitespace-nowrap">
-            <Database className="w-3 h-3 text-blue-600" /> GCin
+            <Database className="w-3 h-3 text-blue-600" /> Base
           </span>
         );
       case 'E-mail':

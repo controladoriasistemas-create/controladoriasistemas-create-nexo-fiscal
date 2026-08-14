@@ -135,7 +135,7 @@ export const ConciliacaoIndicadores: React.FC<ConciliacaoIndicadoresProps> = ({
           </div>
 
           <p className="text-[11px] text-[#526175] dark:text-slate-400 mt-1">
-            Proporção financeira do valor bruto emitido sobre o previsto ajustado no GCin.
+            Proporção financeira do valor bruto emitido sobre o previsto ajustado do contrato.
           </p>
         </div>
       </div>
@@ -169,7 +169,7 @@ export const ConciliacaoIndicadores: React.FC<ConciliacaoIndicadoresProps> = ({
           <strong className="text-base font-bold text-blue-600 dark:text-blue-400 tabular-nums">
             {formatCurrency(valorPrevistoAjustado)}
           </strong>
-          <span className="text-[10px] text-[#526175] dark:text-slate-400 mt-1">Base oficial GCin pós-ajustes</span>
+          <span className="text-[10px] text-[#526175] dark:text-slate-400 mt-1">Base contratual pós-ajustes</span>
         </div>
 
         {/* 3. Valor Bruto Emitido */}

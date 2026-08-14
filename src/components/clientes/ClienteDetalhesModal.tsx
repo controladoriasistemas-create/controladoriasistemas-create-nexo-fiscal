@@ -104,7 +104,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
                   <span className="text-xs font-semibold text-slate-400">({cliente.nomeFantasia})</span>
                 )}
                 <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-blue-950 text-blue-300 border border-blue-800/50">
-                  {cliente.codigoGCin || 'GCIN-N/A'}
+                  {cliente.codigoGCin || 'N/A'}
                 </span>
                 <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full border ${
                   cliente.situacao === 'ativo' 
@@ -196,7 +196,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
                 <div>
                   <h4 className="font-bold text-xs text-amber-300">Divergência Cadastral Identificada</h4>
                   <p className="text-[11px] text-amber-200/80 mt-0.5">
-                    Este cliente possui inconsistências de dados cadastrais (ex: Inscrição Municipal ou Endereço Fiscal) em relação às bases de faturamento ou GCin.
+                    Este cliente possui inconsistências de dados cadastrais (ex: Inscrição Municipal ou Endereço Fiscal) em relação às bases de faturamento.
                   </p>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
                   <span className="font-mono text-slate-200">{formatCNPJ(cliente.cnpj)}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block uppercase font-semibold">Código Externo GCin</span>
+                  <span className="text-slate-400 text-[10px] block uppercase font-semibold">Código Externo</span>
                   <span className="font-mono text-blue-400 font-semibold">{cliente.codigoGCin || '-'}</span>
                 </div>
                 <div>
@@ -442,13 +442,13 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-slate-200 text-xs">Histórico de Movimentações Mensais (Origem GCin)</h3>
-                <p className="text-[11px] text-slate-400">
-                  Movimentações contratual e financeira sincronizadas do sistema GCin. Somente leitura.
+                <h3 className="font-bold text-slate-200 text-xs">Histórico de Movimentações Mensais</h3>
+                <p className="text-[10px] text-slate-500">
+                  Movimentações contratuais e financeiras registradas na base. Somente leitura.
                 </p>
               </div>
               <span className="bg-emerald-950 text-emerald-300 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-800/60">
-                Dados GCin
+                Dados da Base
               </span>
             </div>
 
@@ -462,7 +462,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
                     <th className="p-3">Anterior &gt; Novo</th>
                     <th className="p-3">Caráter</th>
                     <th className="p-3">Origem</th>
-                    <th className="p-3">Data GCin</th>
+                    <th className="p-3">Data Registro</th>
                     <th className="p-3">Última Sinc.</th>
                     <th className="p-3">Status Integração</th>
                   </tr>
@@ -495,7 +495,7 @@ export const ClienteDetalhesModal: React.FC<ClienteDetalhesModalProps> = ({
                           </div>
                         </td>
                         <td className="p-3 text-slate-300 whitespace-nowrap">{m.carater}</td>
-                        <td className="p-3 font-mono text-[10px] text-emerald-400 font-bold whitespace-nowrap">{m.origem || 'GCin'}</td>
+                        <td className="p-3 font-mono text-[10px] text-emerald-400 font-bold whitespace-nowrap">{m.origem || 'Base'}</td>
                         <td className="p-3 font-mono text-[10px] text-slate-300 whitespace-nowrap">{m.dataRegistradaGCin || m.dataRegistro || '-'}</td>
                         <td className="p-3 font-mono text-[10px] text-slate-400 whitespace-nowrap">{m.dataUltimaSincronizacao || '23/07/2026 08:30'}</td>
                         <td className="p-3 whitespace-nowrap">

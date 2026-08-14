@@ -40,7 +40,7 @@ export const MovimentacaoModal: React.FC<MovimentacaoModalProps> = ({
   const [valorAnterior, setValorAnterior] = useState<number>(0);
   const [valorAlteracao, setValorAlteracao] = useState<number>(0);
   const [carater, setCarater] = useState<CaraterMovimentacao>('Fixo');
-  const [origem, setOrigem] = useState<OrigemMovimentacao>('GCin');
+  const [origem, setOrigem] = useState<OrigemMovimentacao>('Planilha local');
   const [motivo, setMotivo] = useState('');
   const [responsavel, setResponsavel] = useState('Guilherme Castro');
   const [dataRegistro, setDataRegistro] = useState('2026-07-23');
@@ -61,7 +61,7 @@ export const MovimentacaoModal: React.FC<MovimentacaoModalProps> = ({
       setValorAnterior(movEditing.valorAnterior || 0);
       setValorAlteracao(movEditing.valorAlteracao || 0);
       setCarater(movEditing.carater || 'Fixo');
-      setOrigem(movEditing.origem || 'GCin');
+      setOrigem(movEditing.origem || 'Planilha local');
       setMotivo(movEditing.motivo || '');
       setResponsavel(movEditing.responsavel || 'Guilherme Castro');
       setDataRegistro(movEditing.dataRegistro || '2026-07-23');
@@ -76,7 +76,7 @@ export const MovimentacaoModal: React.FC<MovimentacaoModalProps> = ({
       setValorAnterior(initialContract?.valorMensalPrevisto || 0);
       setValorAlteracao(5000);
       setCarater('Fixo');
-      setOrigem('GCin');
+      setOrigem('Planilha local');
       setMotivo('');
       setResponsavel('Guilherme Castro');
       setDataRegistro(new Date().toISOString().split('T')[0]);
@@ -340,10 +340,11 @@ export const MovimentacaoModal: React.FC<MovimentacaoModalProps> = ({
                 onChange={(e) => setOrigem(e.target.value as OrigemMovimentacao)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
-                <option value="GCin">GCin</option>
+                <option value="SharePoint">SharePoint</option>
+                <option value="Planilha local">Planilha local</option>
                 <option value="Comunicado">Comunicado</option>
                 <option value="Comercial">Comercial</option>
-                <option value="CSC Fortaleza">CSC Fortaleza</option>
+                <option value="Manual">Manual</option>
               </select>
             </div>
 
